@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tıkış</title>
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Sana bir valiz geldi!"><meta property="og:description" content="Tıkış'ta aç, bakalım sığdırabilecek misin?"><meta property="og:type" content="website">
+<meta property="og:image" content="https://tikisoyun.github.io/onizleme.jpg"><meta property="og:url" content="https://tikisoyun.github.io/">
+<meta name="theme-color" content="#0d5c63">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0d5c63;color:#2a1a2e;font:18px/1.4 system-ui,sans-serif;padding:20px}
+main{background:#ffeccb;border:4px solid #2a1a2e;border-radius:26px;padding:26px 22px;width:min(100%,400px);text-align:center;display:grid;gap:14px}
+img{width:128px;height:128px;margin:auto;border-radius:28px;border:3px solid #2a1a2e}h1{margin:0;font-size:28px;line-height:1.15}p{margin:0}
+a,button{display:block;width:100%;font:700 19px/1.2 system-ui,sans-serif;color:#2a1a2e;background:#fff;border:3px solid #2a1a2e;border-radius:16px;padding:15px 12px;text-decoration:none;box-shadow:0 4px 0 #2a1a2e;cursor:pointer}
+.go{background:#ffc83d;font-size:22px}small a{all:unset;cursor:pointer;text-decoration:underline}small{font-size:15px}[hidden]{display:none}
+</style></head><body><main>
+<img src="ikon.png" alt="">
+<h1 id="h"></h1><p id="p"></p>
+<a class="go" id="open" href="https://play.google.com/store/apps/details?id=com.tikis.valiz"></a>
+<a id="store" href="https://play.google.com/store/apps/details?id=com.tikis.valiz"></a>
+<small id="s"></small>
+<small><a id="priv" href="gizlilik/"></a></small>
+</main>
+<script>
+var tr = /^tr/i.test(navigator.language || ''), $ = function (i) { return document.getElementById(i); };
+var T = tr ? { h:'Sana bir valiz geldi!', p:'Arkadaşın hazırladı. Bakalım sığdırabilecek misin?', o:'Tıkış’ta aç', i:'Oyun yok, indireceğim', s:'İndirdikten sonra bu sayfaya dönüp “Tıkış’ta aç”a bas.', x:'Tıkış şimdilik yalnızca Android telefonlarda.', b:'Bu link eksik görünüyor. Arkadaşından yeniden göndermesini iste.', t:'Tıkış', d:'Annenin hazırladıklarını valize sığdır. İnternetsiz, reklamsız bulmaca.', g:'Google Play’de gör', k:'Gizlilik politikası' }
+  : { h:'A case for you!', p:'Your friend packed it. Can you make it fit?', o:'Open in Tıkış', i:'I need to install the game', s:'After installing, come back to this page and tap “Open in Tıkış”.', x:'Tıkış is only on Android phones for now.', b:'This link looks incomplete. Ask your friend to send it again.', t:'Tıkış', d:'Fit everything Mum packed into the case. An offline puzzle with no ads.', g:'See it on Google Play', k:'Privacy policy' };
+document.documentElement.lang = tr ? 'tr' : 'en';
+var m = location.hash.match(/TIKIS-[A-Za-z0-9]{6,60}/), store = $('store').href, android = /android/i.test(navigator.userAgent);
+window.addEventListener('hashchange', function () { location.reload(); });
+var plain = location.hash.length < 2; // kod taşımayan ziyaret: oyunun kendi sayfası
+$('h').textContent = plain ? T.t : T.h; $('p').textContent = plain ? T.d : m ? T.p : T.b; $('open').textContent = T.o; $('store').textContent = plain || !android ? T.g : T.i; $('s').textContent = !android ? T.x : plain ? '' : T.s; $('priv').textContent = T.k;
+if (!plain) document.title = T.h + ' - Tıkış';
+$('open').hidden = !m || !android; if (plain) $('store').className = 'go';
+// Android'de doğrudan Play uygulamasını aç, olmazsa internet sayfasına düş
+if (android) $('store').addEventListener('click', function (e) { e.preventDefault(); location.href = 'intent://details?id=com.tikis.valiz#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' + encodeURIComponent(store) + ';end'; });
+// Her dokunuş ayrı bir adres olsun ki oyun aynı valizi ikinci kez de açabilsin. Kod sunucuya gitmez.
+if (m) $('open').addEventListener('click', function (e) { e.preventDefault(); location.href = 'intent://valiz/' + m[0] + '?t=' + Date.now() + '#Intent;scheme=tikis;package=com.tikis.valiz;S.browser_fallback_url=' + encodeURIComponent(store) + ';end'; });
+</script></body></html>
