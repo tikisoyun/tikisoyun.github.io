@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-AzFggPuu9j7L/l2/aDdzQTAAZ4sRlBb3TXw6o5JWYHw=' 'sha256-2zIkNICTamTJTgcYCkQ2bI27tuPBjopGb0qQYiKkzps='; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-AzFggPuu9j7L/l2/aDdzQTAAZ4sRlBb3TXw6o5JWYHw=' 'sha256-82wKirdbfj9uZoJJhqffA4ZEpmrkJPo2e1ht5cULYmw='; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Tıkış</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
@@ -141,7 +141,7 @@ textarea{width:100%;font:500 1.05rem/1.35 Fredoka,system-ui,sans-serif;color:var
 <small id="yalniz"><span class="tr">Tıkış şimdilik yalnızca Android telefonlarda.</span><span class="en">Tıkış is only on Android phones for now.</span></small>
 <small><a href="gizlilik/"><span class="tr">Gizlilik politikası</span><span class="en">Privacy policy</span></a></small></div></div>
 <script>(function(){var d=document,l=location,k=0,q=function(i){return d.getElementById(i)};
-function bak(){var h=l.hash.slice(1),t=h==='ana'||!h&&!self.DENE,w=q('wait');q('tanit').hidden=!t;if(w)w.hidden=t;if(t||k)return;k=1;['resim.js?v=472585ee','oyun.js?v=ec4ea1f5'].forEach(function(s){var e=d.createElement('script');e.src=s;e.async=false;d.body.appendChild(e)})}
+function bak(){var h=l.hash.slice(1),t=h==='ana'||!h&&!self.DENE,w=q('wait');q('tanit').hidden=!t;if(w)w.hidden=t;if(t||k)return;k=1;['resim.js?v=472585ee','oyun.js?v=6cb65f42'].forEach(function(s){var e=d.createElement('script');e.src=s;e.async=false;d.body.appendChild(e)})}
 addEventListener('hashchange',bak);bak();
 var a=/android/i.test(navigator.userAgent),p=q('play');q('yalniz').hidden=a;
 if(a&&!self.DENE)p.addEventListener('click',function(e){e.preventDefault();l.href='intent://details?id=com.tikis.valiz#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url='+encodeURIComponent(p.href)+';end'})})()</script>
